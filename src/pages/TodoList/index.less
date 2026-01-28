@@ -1,0 +1,177 @@
+.todoListContainer {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  color: white;
+
+  h2 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .inputSection {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+
+    input {
+      flex: 1;
+      padding: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: all 0.3s ease;
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: white;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    button {
+      padding: 15px 30px;
+      background: white;
+      color: #f5576c;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 100px;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  .todoList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 16px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #333;
+      font-size: 16px;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .todoContent {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        &.editMode input {
+          flex: 1;
+          padding: 8px 12px;
+          border: 2px solid #f5576c;
+          border-radius: 6px;
+          font-size: 16px;
+
+          &:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(245, 87, 108, 0.3);
+          }
+        }
+      }
+
+      .todoActions {
+        display: flex;
+        gap: 8px;
+
+        button {
+          padding: 8px 12px;
+          border: none;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &.editBtn {
+            background: #2196f3;
+            color: white;
+
+            &:hover {
+              background: #1976d2;
+            }
+          }
+
+          &.saveBtn {
+            background: #4caf50;
+            color: white;
+
+            &:hover {
+              background: #388e3c;
+            }
+          }
+
+          &.deleteBtn {
+            background: #f44336;
+            color: white;
+
+            &:hover {
+              background: #d32f2f;
+            }
+          }
+        }
+      }
+    }
+
+    li:empty {
+      display: none;
+    }
+  }
+
+  .emptyState {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    opacity: 0.8;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
